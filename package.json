@@ -1,0 +1,15 @@
+{
+  "name": "xiaoxiao-leyuan",
+  "version": "1.0.0",
+  "description": "筱筱乐园",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

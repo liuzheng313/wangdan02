@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 祝你生日快乐！</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --deep-red: #b33040;
+    --red-dark: #8b1a2b;
+    --red-darker: #6b1020;
+  }
+
+  body {
+    width: 100vw;
+    min-height: 100vh;
+    font-family: 'ZCOOL XiaoWei', 'Long Cang', '楷体', KaiTi, serif;
+    background: radial-gradient(ellipse at center, #3d0c1a 0%, #1f0510 50%, #0d0006 100%);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #d4a0a8;
+    position: relative;
+  }
+
+  /* === Texture === */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.005) 2px, rgba(255,255,255,0.005) 4px);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* === Luxury grid === */
+  .grid-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* === Glow orbs === */
+  .glow {
+    position: fixed; border-radius: 50%; filter: blur(100px);
+    pointer-events: none; z-index: 0; opacity: 0.3;
+  }
+  .glow-1 { width: 500px; height: 500px; top: -150px; right: -100px; background: radial-gradient(circle, #b33040, transparent 70%); }
+  .glow-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; background: radial-gradient(circle, #8b1a2b, transparent 70%); }
+
+  /* === Header === */
+  .header {
+    position: relative; z-index: 10;
+    margin-top: 40px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .header h1 {
+    font-family: 'ZCOOL QingKe HuangYou', 'Long Cang', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 4em;
+    background: linear-gradient(180deg, #ffcc88 0%, #ff6699 25%, #ff3366 55%, #cc2255 80%, #991144 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(255,150,100,0.7)) drop-shadow(0 0 40px rgba(255,80,100,0.5)) drop-shadow(0 0 80px rgba(255,40,60,0.3));
+    letter-spacing: 4px;
+    line-height: 1.4;
+  }
+
+  .whisper-heart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .heart-rotate {
+    font-size: 2em;
+    animation: heartSpin 3s ease-in-out infinite;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 8px rgba(255, 80, 120, 0.5));
+  }
+  .heart-rotate.delay {
+    animation-delay: 1.5s;
+  }
+  @keyframes heartSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(15deg) scale(1.2); }
+    50% { transform: rotate(0deg) scale(1); }
+    75% { transform: rotate(-15deg) scale(1.2); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  .whisper {
+    font-family: 'Long Cang', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 1.15em;
+    color: rgba(220, 150, 160, 0.75);
+    text-shadow: 0 0 8px rgba(200, 80, 100, 0.35);
+    letter-spacing: 4px;
+    padding: 0 12px;
+  }
+  .header .deco {
+    font-size: 1.6em;
+    margin-top: 10px;
+    color: #c04050;
+    letter-spacing: 8px;
+  }
+
+  /* === Video Box === */
+  .video-box {
+    position: relative; z-index: 10;
+    width: 90%;
+    max-width: 750px;
+    margin-top: 24px;
+    padding: 14px;
+    background: rgba(20, 4, 10, 0.6);
+    border-radius: 16px;
+    border: 1px solid rgba(180, 60, 80, 0.2);
+    box-shadow:
+      0 12px 50px rgba(0,0,0,0.5),
+      0 0 2px rgba(180,60,80,0.2);
+  }
+
+  .video-box video {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* === Birthday Message === */
+  .msg-box {
+    position: relative; z-index: 10;
+    margin: 30px 20px 50px;
+    padding: 30px 45px;
+    background: rgba(20, 4, 10, 0.55);
+    border-radius: 14px;
+    border: 1px solid rgba(180, 60, 80, 0.2);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    text-align: center;
+  }
+
+  .msg-box .line-main {
+    font-family: 'Long Cang', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 2.3em;
+    color: #e8455c;
+    text-shadow:
+      0 0 10px rgba(220, 40, 60, 0.6),
+      0 0 30px rgba(180, 20, 40, 0.3);
+    letter-spacing: 5px;
+    line-height: 1.7;
+  }
+
+  .msg-box .line-sub {
+    font-family: 'Long Cang', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 1.5em;
+    color: #c84858;
+    text-shadow: 0 0 8px rgba(180, 40, 60, 0.4);
+    letter-spacing: 3px;
+    margin-top: 10px;
+  }
+
+  /* === Floating Hearts === */
+  .hearts-layer {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+  }
+  .floating-heart {
+    position: absolute;
+    animation: riseUp 9s ease-in both;
+    font-size: 1.3em;
+    opacity: 0.7;
+  }
+  @keyframes riseUp {
+    0% { bottom: -5%; opacity: 0; transform: translateX(0); }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.3; }
+    100% { bottom: 105%; opacity: 0; transform: translateX(30px); }
+  }
+
+  /* === Background Music Player === */
+  .bg-audio-player {
+    position: fixed; bottom: 25px; right: 25px; z-index: 100;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .audio-toggle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(20, 4, 10, 0.7);
+    border: 1px solid rgba(180, 60, 80, 0.3);
+    color: #d4a0a8;
+    font-size: 1.3em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .audio-toggle:hover {
+    border-color: rgba(200, 80, 100, 0.6);
+    box-shadow: 0 0 15px rgba(180, 40, 60, 0.3);
+  }
+
+  /* === Logout === */
+  .btn-out {
+    position: fixed; top: 18px; right: 18px; z-index: 100;
+    padding: 10px 22px;
+    font-family: 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 0.9em;
+    letter-spacing: 2px;
+    color: rgba(220, 170, 180, 0.7);
+    background: rgba(20, 4, 10, 0.6);
+    border: 1px solid rgba(180, 60, 80, 0.2);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-out:hover {
+    background: rgba(150, 40, 60, 0.35);
+    border-color: rgba(200, 80, 100, 0.5);
+    color: #d4a0a8;
+  }
+
+  /* === Countdown Overlay === */
+  .countdown-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 999;
+    background: rgba(13, 0, 6, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(12px);
+    transition: opacity 0.4s ease;
+  }
+  .countdown-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .countdown-number {
+    font-family: 'ZCOOL XiaoWei', 'ZCOOL QingKe HuangYou', 'Long Cang', serif;
+    font-size: 22em;
+    font-weight: bold;
+    background: linear-gradient(180deg,
+      #ffe0a0 0%, #ffcc55 10%, #ff9933 30%,
+      #ff6600 50%, #ff3366 70%, #cc1144 90%, #991122 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter:
+      drop-shadow(0 0 20px rgba(255,200,50,1))
+      drop-shadow(0 0 50px rgba(255,150,30,0.9))
+      drop-shadow(0 0 100px rgba(255,80,80,0.7))
+      drop-shadow(0 0 160px rgba(255,40,60,0.5))
+      drop-shadow(0 0 220px rgba(200,20,40,0.4));
+    animation: countPulse 0.9s ease-out both;
+    position: relative;
+    z-index: 2;
+  }
+  /* === Light rays behind number === */
+  .countdown-rays {
+    position: absolute;
+    width: 500px; height: 500px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, rgba(255,200,100,0.15) 5deg, transparent 10deg,
+      transparent 20deg, rgba(255,150,60,0.12) 25deg, transparent 30deg,
+      transparent 40deg, rgba(255,200,100,0.15) 45deg, transparent 50deg,
+      transparent 60deg, rgba(255,150,60,0.12) 65deg, transparent 70deg,
+      transparent 80deg, rgba(255,200,100,0.15) 85deg, transparent 90deg,
+      transparent 100deg, rgba(255,150,60,0.12) 105deg, transparent 110deg,
+      transparent 120deg, rgba(255,200,100,0.15) 125deg, transparent 130deg,
+      transparent 140deg, rgba(255,150,60,0.12) 145deg, transparent 150deg,
+      transparent 160deg, rgba(255,200,100,0.15) 165deg, transparent 170deg,
+      transparent 180deg, rgba(255,150,60,0.12) 185deg, transparent 190deg,
+      transparent 200deg, rgba(255,200,100,0.15) 205deg, transparent 210deg,
+      transparent 220deg, rgba(255,150,60,0.12) 225deg, transparent 230deg,
+      transparent 240deg, rgba(255,200,100,0.15) 245deg, transparent 250deg,
+      transparent 260deg, rgba(255,150,60,0.12) 265deg, transparent 270deg,
+      transparent 280deg, rgba(255,200,100,0.15) 285deg, transparent 290deg,
+      transparent 300deg, rgba(255,150,60,0.12) 305deg, transparent 310deg,
+      transparent 320deg, rgba(255,200,100,0.15) 325deg, transparent 330deg,
+      transparent 340deg, rgba(255,150,60,0.12) 345deg, transparent 350deg
+    );
+    border-radius: 50%;
+    animation: raySpin 2s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @keyframes raySpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes countPulse {
+    0% { transform: scale(2.2); opacity: 0; filter: drop-shadow(0 0 20px rgba(255,200,50,1)) drop-shadow(0 0 50px rgba(255,150,30,0.9)) drop-shadow(0 0 100px rgba(255,80,80,0.7)) drop-shadow(0 0 160px rgba(255,40,60,0.5)) drop-shadow(0 0 220px rgba(200,20,40,0.4)); }
+    20% { transform: scale(0.95); opacity: 1; filter: drop-shadow(0 0 40px rgba(255,220,100,1)) drop-shadow(0 0 80px rgba(255,180,50,1)) drop-shadow(0 0 140px rgba(255,100,80,0.9)) drop-shadow(0 0 200px rgba(255,50,60,0.7)) drop-shadow(0 0 280px rgba(200,30,50,0.5)); }
+    40% { transform: scale(1.05); }
+    100% { transform: scale(0.7); opacity: 0.2; filter: drop-shadow(0 0 10px rgba(255,200,50,0.5)) drop-shadow(0 0 30px rgba(255,150,30,0.3)) drop-shadow(0 0 60px rgba(255,80,80,0.2)); }
+  }
+
+  /* === Side Birthday Cake Decorations === */
+  .side-cake {
+    position: fixed;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+  }
+  .side-cake.left {
+    left: 50px;
+    top: 50%;
+  }
+  .side-cake.right {
+    right: 50px;
+    top: 50%;
+  }
+  .side-cake.show {
+    opacity: 1;
+  }
+  .side-cake.left.show {
+    transform: translateY(-50%) scale(1);
+  }
+  .side-cake.right.show {
+    transform: translateY(-50%) scale(1);
+  }
+  .cake-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cake-glow-ring {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 180, 100, 0.4);
+    box-shadow:
+      0 0 20px rgba(255, 150, 50, 0.5),
+      0 0 50px rgba(255, 100, 40, 0.3),
+      0 0 80px rgba(255, 60, 60, 0.2),
+      inset 0 0 20px rgba(255, 150, 50, 0.15);
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 150, 50, 0.5), 0 0 50px rgba(255, 100, 40, 0.3), 0 0 80px rgba(255, 60, 60, 0.2); }
+    50% { transform: scale(1.1); box-shadow: 0 0 35px rgba(255, 180, 80, 0.7), 0 0 70px rgba(255, 130, 50, 0.5), 0 0 110px rgba(255, 80, 60, 0.35); }
+  }
+  .cake-emoji {
+    font-size: 90px;
+    animation: cakeBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 180, 50, 0.6)) drop-shadow(0 0 30px rgba(255, 120, 40, 0.4));
+    z-index: 2;
+    position: relative;
+  }
+  .cake-emoji.delay {
+    animation-delay: 0.6s;
+  }
+  .cake-sparkles {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+  .cake-sparkle {
+    position: absolute;
+    font-size: 1.5em;
+    animation: cakeSparkleFloat 2.8s ease-in-out infinite;
+    opacity: 0;
+  }
+  .cake-sparkle:nth-child(1) { top: -5px; left: 25%; animation-delay: 0s; }
+  .cake-sparkle:nth-child(2) { top: 8px; right: 8%; animation-delay: 0.5s; }
+  .cake-sparkle:nth-child(3) { top: 38%; right: -12px; animation-delay: 1.0s; }
+  .cake-sparkle:nth-child(4) { bottom: 5px; right: 20%; animation-delay: 1.5s; }
+  .cake-sparkle:nth-child(5) { bottom: 0px; left: 35%; animation-delay: 2.0s; }
+  .cake-sparkle:nth-child(6) { top: 42%; left: -10px; animation-delay: 2.5s; }
+  @keyframes cakeBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    15% { transform: translateY(-18px) rotate(5deg) scale(1.08); }
+    30% { transform: translateY(0) rotate(0deg) scale(1); }
+    45% { transform: translateY(-10px) rotate(-5deg) scale(1.05); }
+    60% { transform: translateY(0) rotate(0deg) scale(1); }
+  }
+  @keyframes cakeSparkleFloat {
+    0% { opacity: 0; transform: translateY(0) scale(0); }
+    25% { opacity: 1; transform: translateY(-12px) scale(1.3); }
+    50% { opacity: 0.7; transform: translateY(-22px) scale(1); }
+    75% { opacity: 0.3; transform: translateY(-30px) scale(0.6); }
+    100% { opacity: 0; transform: translateY(-38px) scale(0); }
+  }
+
+  /* Responsive - hide cakes on small screens */
+  @media (max-width: 1100px) {
+    .side-cake { display: none; }
+    .countdown-number { font-size: 14em; }
+  }
+  @media (max-width: 768px) {
+    .countdown-number { font-size: 9em; }
+  }
+
+  /* === Responsive === */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 2em; }
+    .video-box { width: 96%; padding: 8px; }
+    .msg-box { padding: 20px 24px; }
+    .msg-box .line-main { font-size: 1.5em; }
+    .msg-box .line-sub { font-size: 1.1em; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="river.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Countdown Overlay -->
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-wrapper">
+      <div class="countdown-rays"></div>
+      <span class="countdown-number" id="countdownNum">3</span>
+    </div>
+  </div>
+
+  <!-- Side Birthday Cake Decorations -->
+  <div class="side-cake left" id="cakeLeft">
+    <div class="cake-container">
+      <div class="cake-glow-ring"></div>
+      <span class="cake-emoji">🎂</span>
+      <div class="cake-sparkles">
+        <span class="cake-sparkle">✨</span><span class="cake-sparkle">💫</span>
+        <span class="cake-sparkle">⭐</span><span class="cake-sparkle">💖</span>
+        <span class="cake-sparkle">💫</span><span class="cake-sparkle">✨</span>
+      </div>
+    </div>
+  </div>
+  <div class="side-cake right" id="cakeRight">
+    <div class="cake-container">
+      <div class="cake-glow-ring"></div>
+      <span class="cake-emoji delay">🎂</span>
+      <div class="cake-sparkles">
+        <span class="cake-sparkle">✨</span><span class="cake-sparkle">💫</span>
+        <span class="cake-sparkle">⭐</span><span class="cake-sparkle">💖</span>
+        <span class="cake-sparkle">💫</span><span class="cake-sparkle">✨</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout -->
+  <button class="btn-out" onclick="logout()">🚪 离开</button>
+
+  <!-- Title -->
+  <div class="header">
+    <h1>🎂 祝亲爱的王丹生日快乐 🎂</h1>
+    <div class="deco">💕 🎀 ✨ 🎉 🎁 ✨ 🎀 💕</div>
+    <div class="whisper-heart">
+      <span class="heart-rotate">💗</span>
+      <span class="heart-rotate delay">💖</span>
+      <p class="whisper">我会一直想念你的</p>
+    </div>
+  </div>
+
+  <!-- Video -->
+  <div class="video-box" id="videoBox">
+    <video id="mainVideo" controls playsinline onerror="document.getElementById('videoBox').style.display='none'">
+      <source src="王丹，生日快乐_1min.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Message -->
+  <div class="msg-box">
+    <p class="line-main">💝 亲爱的，我们相识已有半年，祝你生日快乐！💝</p>
+    <p class="line-sub">刘铮很开心哦！😊💕</p>
+  </div>
+
+  <!-- Audio Toggle -->
+  <button class="audio-toggle" id="muteToggle" onclick="toggleMute()" title="音乐开关">🔊</button>
+
+<script>
+// ============ Auth Check ============
+async function checkAuth() {
+  const t = localStorage.getItem('leyuan_token');
+  if (!t) { window.location.href = '/login.html'; return false; }
+  try {
+    const r = await fetch(`/api/verify?token=${encodeURIComponent(t)}`);
+    const d = await r.json();
+    if (!d.valid) { window.location.href = '/login.html'; return false; }
+  } catch(e) {}
+  return true;
+}
+function logout() {
+  localStorage.removeItem('leyuan_token');
+  window.location.href = '/login.html';
+}
+
+// ============ Music ============
+let musicPlaying = false;
+const bgMusic = document.getElementById('bgMusic');
+const muteToggle = document.getElementById('muteToggle');
+
+function toggleMute() {
+  if (musicPlaying) {
+    bgMusic.pause();
+    muteToggle.textContent = '🔇';
+    musicPlaying = false;
+  } else {
+    bgMusic.play().catch(() => {});
+    muteToggle.textContent = '🔊';
+    musicPlaying = true;
+  }
+}
+
+// ============ Hearts ============
+function spawnHeart() {
+  const hearts = ['💕','💖','💗','💝','💘','❤️','💓','✨'];
+  const h = document.createElement('span');
+  h.className = 'floating-heart';
+  h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  h.style.left = Math.random() * 90 + '%';
+  h.style.animationDuration = (Math.random() * 6 + 6) + 's';
+  document.getElementById('heartsLayer').appendChild(h);
+  setTimeout(() => h.remove(), 10000);
+}
+
+// ============ Init ============
+(async () => {
+  if (!(await checkAuth())) return;
+
+  const vid = document.getElementById('mainVideo');
+  const overlay = document.getElementById('countdownOverlay');
+  const countNum = document.getElementById('countdownNum');
+  const nums = [3, 2, 1];
+  let idx = 0;
+
+  function showCountdown() {
+    if (idx >= nums.length) {
+      // Countdown done — fade out overlay, play video + music
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.remove(), 350);
+
+      // Auto-play video MUTED - only river music plays
+      vid.muted = true;
+      vid.play().catch(() => {});
+
+      // Auto-play pure river melody
+      bgMusic.volume = 0.85;
+      bgMusic.play().then(() => {
+        musicPlaying = true;
+        muteToggle.textContent = '🔊';
+      }).catch(() => {
+        muteToggle.textContent = '🔇';
+      });
+
+      // Hearts
+      setInterval(spawnHeart, 900);
+      for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 600);
+
+      // Show side birthday cakes
+      setTimeout(() => {
+        document.getElementById('cakeLeft').classList.add('show');
+        document.getElementById('cakeRight').classList.add('show');
+      }, 300);
+      return;
+    }
+
+    countNum.textContent = nums[idx];
+    countNum.style.animation = 'none';
+    countNum.offsetHeight;
+    countNum.style.animation = 'countPulse 0.9s ease-out both';
+
+    idx++;
+    setTimeout(showCountdown, 1000);
+  }
+
+  showCountdown();
+})();
+</script>
+</body>
+</html>
